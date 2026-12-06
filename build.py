@@ -3,7 +3,7 @@ import json
 import os
 from html import escape
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
@@ -54,8 +54,13 @@ text(460,215,'Zmiana od '+dates[0].strftime('%d.%m'),23,muted)
 text(1558,206,'+'+number(change/first['value_gold']*100)+'%',36,gold,True,anchor='rt')
 text(1165,215,'Zmiana wartości aktywów',23,muted,anchor='rt')
 text(left,250,'Gold',23,muted)
-for value in range(((int(low)+499)//500)*500,int(high),500):
+grid_step = 500 if high-low <= 7000 else 1000
+for value in range(((int(low)+grid_step-1)//grid_step)*grid_step,int(high),grid_step):
     py=y(value);draw.line((left,py,right,py),fill=grid,width=1);text(left-18,py,number(value,0),24,muted,anchor='rm')
+# Small dots mark every calendar day on the x-axis; they are date markers, not measurements.
+for offset in range((dates[-1]-dates[0]).days+1):
+    px=x(dates[0]+timedelta(days=offset))
+    draw.ellipse((px-2,bottom+13,px+2,bottom+17),fill=muted)
 # Draw connectors before markers so they do not overpaint hollow points.
 for i in range(1,len(rows)):
     draw.line((x(dates[i-1]),y(values[i-1]),x(dates[i]),y(values[i])),fill=gold,width=4)
