@@ -801,7 +801,7 @@ const y=d3.scaleLinear().domain([extent[0]-pad,extent[1]+pad]).nice().range([h-m
 svg.append('rect').attr('data-chart-frame','').attr('x',m.l).attr('y',m.t).attr('width',w-m.l-m.r).attr('height',h-m.t-m.b).attr('fill','none').attr('stroke','var(--border)');
 const ticks=w<500?[data[0].x,data[9].x,latest.x]:[data[0].x,data[4].x,data[8].x,data[13].x,latest.x];
 svg.append('g').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.utcFormat('%d.%m')));
-svg.append('g').attr('aria-label','Daily date markers').selectAll('circle').data(d3.utcDay.range(d3.utcDay.floor(x.domain()[0]),d3.utcDay.offset(d3.utcDay.floor(x.domain()[1]),1))).join('circle').attr('cx',d=>x(d)).attr('cy',h-m.b+16).attr('r',2).attr('fill','var(--muted)').attr('opacity',.7).append('title').text(d=>'Date marker: '+dateLabel(d.toISOString().slice(0,10))+' (not a measurement)');
+svg.append('g').attr('aria-label','Daily date markers').selectAll('circle').data(d3.utcDay.range(d3.utcDay.floor(x.domain()[0]),d3.utcDay.offset(d3.utcDay.floor(x.domain()[1]),1))).join('circle').attr('cx',d=>x(d)).attr('cy',h-m.b+19).attr('r',4).attr('fill','var(--viz-series-1)').attr('stroke','var(--background)').attr('stroke-width',1).append('title').text(d=>'Date marker: '+dateLabel(d.toISOString().slice(0,10))+' (not a measurement)');
 svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>fmt(v,n>2?2:n)));
 svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',m.l).attr('y',18).text(unit);
 svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',w-m.r).attr('y',h-15).attr('text-anchor','end').text('Data · 2026');

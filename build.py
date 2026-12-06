@@ -60,7 +60,7 @@ for value in range(((int(low)+grid_step-1)//grid_step)*grid_step,int(high),grid_
 # Small dots mark every calendar day on the x-axis; they are date markers, not measurements.
 for offset in range((dates[-1]-dates[0]).days+1):
     px=x(dates[0]+timedelta(days=offset))
-    draw.ellipse((px-2,bottom+13,px+2,bottom+17),fill=muted)
+    draw.ellipse((px-4,bottom+15,px+4,bottom+23),fill=gold,outline=bg)
 # Draw connectors before markers so they do not overpaint hollow points.
 for i in range(1,len(rows)):
     draw.line((x(dates[i-1]),y(values[i-1]),x(dates[i]),y(values[i])),fill=gold,width=4)
